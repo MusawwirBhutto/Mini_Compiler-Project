@@ -1,0 +1,641 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    COMMA
+    ELSE
+    EQ
+    FOR
+    GE
+    GT
+    IF
+    LBRACE
+    LE
+    LT
+    MOD
+    NEQ
+    RBRACE
+    READ
+    WHILE
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statements
+Rule 2     statements -> statements statement
+Rule 3     statements -> statement
+Rule 4     statement -> declaration
+Rule 5     statement -> assignment
+Rule 6     statement -> print_statement
+Rule 7     declaration -> type ID SEMICOLON
+Rule 8     declaration -> type ID ASSIGN expression SEMICOLON
+Rule 9     type -> INT
+Rule 10    type -> FLOAT
+Rule 11    type -> CHAR
+Rule 12    assignment -> ID ASSIGN expression SEMICOLON
+Rule 13    expression -> expression PLUS expression
+Rule 14    expression -> expression MINUS expression
+Rule 15    expression -> expression TIMES expression
+Rule 16    expression -> expression DIVIDE expression
+Rule 17    expression -> NUMBER_INT
+Rule 18    expression -> NUMBER_FLOAT
+Rule 19    expression -> ID
+Rule 20    print_statement -> PRINT LPAREN expression RPAREN SEMICOLON
+
+Terminals, with rules where they appear
+
+ASSIGN               : 8 12
+CHAR                 : 11
+COMMA                : 
+DIVIDE               : 16
+ELSE                 : 
+EQ                   : 
+FLOAT                : 10
+FOR                  : 
+GE                   : 
+GT                   : 
+ID                   : 7 8 12 19
+IF                   : 
+INT                  : 9
+LBRACE               : 
+LE                   : 
+LPAREN               : 20
+LT                   : 
+MINUS                : 14
+MOD                  : 
+NEQ                  : 
+NUMBER_FLOAT         : 18
+NUMBER_INT           : 17
+PLUS                 : 13
+PRINT                : 20
+RBRACE               : 
+READ                 : 
+RPAREN               : 20
+SEMICOLON            : 7 8 12 20
+TIMES                : 15
+WHILE                : 
+error                : 
+
+Nonterminals, with rules where they appear
+
+assignment           : 5
+declaration          : 4
+expression           : 8 12 13 13 14 14 15 15 16 16 20
+print_statement      : 6
+program              : 0
+statement            : 2 3
+statements           : 1 2
+type                 : 7 8
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statements
+    (2) statements -> . statements statement
+    (3) statements -> . statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) declaration -> . type ID SEMICOLON
+    (8) declaration -> . type ID ASSIGN expression SEMICOLON
+    (12) assignment -> . ID ASSIGN expression SEMICOLON
+    (20) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+    (9) type -> . INT
+    (10) type -> . FLOAT
+    (11) type -> . CHAR
+
+    ID              shift and go to state 8
+    PRINT           shift and go to state 9
+    INT             shift and go to state 10
+    FLOAT           shift and go to state 11
+    CHAR            shift and go to state 12
+
+    program                        shift and go to state 1
+    statements                     shift and go to state 2
+    statement                      shift and go to state 3
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    type                           shift and go to state 7
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statements .
+    (2) statements -> statements . statement
+    (4) statement -> . declaration
+    (5) statement -> . assignment
+    (6) statement -> . print_statement
+    (7) declaration -> . type ID SEMICOLON
+    (8) declaration -> . type ID ASSIGN expression SEMICOLON
+    (12) assignment -> . ID ASSIGN expression SEMICOLON
+    (20) print_statement -> . PRINT LPAREN expression RPAREN SEMICOLON
+    (9) type -> . INT
+    (10) type -> . FLOAT
+    (11) type -> . CHAR
+
+    $end            reduce using rule 1 (program -> statements .)
+    ID              shift and go to state 8
+    PRINT           shift and go to state 9
+    INT             shift and go to state 10
+    FLOAT           shift and go to state 11
+    CHAR            shift and go to state 12
+
+    statement                      shift and go to state 13
+    declaration                    shift and go to state 4
+    assignment                     shift and go to state 5
+    print_statement                shift and go to state 6
+    type                           shift and go to state 7
+
+state 3
+
+    (3) statements -> statement .
+
+    ID              reduce using rule 3 (statements -> statement .)
+    PRINT           reduce using rule 3 (statements -> statement .)
+    INT             reduce using rule 3 (statements -> statement .)
+    FLOAT           reduce using rule 3 (statements -> statement .)
+    CHAR            reduce using rule 3 (statements -> statement .)
+    $end            reduce using rule 3 (statements -> statement .)
+
+
+state 4
+
+    (4) statement -> declaration .
+
+    ID              reduce using rule 4 (statement -> declaration .)
+    PRINT           reduce using rule 4 (statement -> declaration .)
+    INT             reduce using rule 4 (statement -> declaration .)
+    FLOAT           reduce using rule 4 (statement -> declaration .)
+    CHAR            reduce using rule 4 (statement -> declaration .)
+    $end            reduce using rule 4 (statement -> declaration .)
+
+
+state 5
+
+    (5) statement -> assignment .
+
+    ID              reduce using rule 5 (statement -> assignment .)
+    PRINT           reduce using rule 5 (statement -> assignment .)
+    INT             reduce using rule 5 (statement -> assignment .)
+    FLOAT           reduce using rule 5 (statement -> assignment .)
+    CHAR            reduce using rule 5 (statement -> assignment .)
+    $end            reduce using rule 5 (statement -> assignment .)
+
+
+state 6
+
+    (6) statement -> print_statement .
+
+    ID              reduce using rule 6 (statement -> print_statement .)
+    PRINT           reduce using rule 6 (statement -> print_statement .)
+    INT             reduce using rule 6 (statement -> print_statement .)
+    FLOAT           reduce using rule 6 (statement -> print_statement .)
+    CHAR            reduce using rule 6 (statement -> print_statement .)
+    $end            reduce using rule 6 (statement -> print_statement .)
+
+
+state 7
+
+    (7) declaration -> type . ID SEMICOLON
+    (8) declaration -> type . ID ASSIGN expression SEMICOLON
+
+    ID              shift and go to state 14
+
+
+state 8
+
+    (12) assignment -> ID . ASSIGN expression SEMICOLON
+
+    ASSIGN          shift and go to state 15
+
+
+state 9
+
+    (20) print_statement -> PRINT . LPAREN expression RPAREN SEMICOLON
+
+    LPAREN          shift and go to state 16
+
+
+state 10
+
+    (9) type -> INT .
+
+    ID              reduce using rule 9 (type -> INT .)
+
+
+state 11
+
+    (10) type -> FLOAT .
+
+    ID              reduce using rule 10 (type -> FLOAT .)
+
+
+state 12
+
+    (11) type -> CHAR .
+
+    ID              reduce using rule 11 (type -> CHAR .)
+
+
+state 13
+
+    (2) statements -> statements statement .
+
+    ID              reduce using rule 2 (statements -> statements statement .)
+    PRINT           reduce using rule 2 (statements -> statements statement .)
+    INT             reduce using rule 2 (statements -> statements statement .)
+    FLOAT           reduce using rule 2 (statements -> statements statement .)
+    CHAR            reduce using rule 2 (statements -> statements statement .)
+    $end            reduce using rule 2 (statements -> statements statement .)
+
+
+state 14
+
+    (7) declaration -> type ID . SEMICOLON
+    (8) declaration -> type ID . ASSIGN expression SEMICOLON
+
+    SEMICOLON       shift and go to state 17
+    ASSIGN          shift and go to state 18
+
+
+state 15
+
+    (12) assignment -> ID ASSIGN . expression SEMICOLON
+    (13) expression -> . expression PLUS expression
+    (14) expression -> . expression MINUS expression
+    (15) expression -> . expression TIMES expression
+    (16) expression -> . expression DIVIDE expression
+    (17) expression -> . NUMBER_INT
+    (18) expression -> . NUMBER_FLOAT
+    (19) expression -> . ID
+
+    NUMBER_INT      shift and go to state 21
+    NUMBER_FLOAT    shift and go to state 22
+    ID              shift and go to state 19
+
+    expression                     shift and go to state 20
+
+state 16
+
+    (20) print_statement -> PRINT LPAREN . expression RPAREN SEMICOLON
+    (13) expression -> . expression PLUS expression
+    (14) expression -> . expression MINUS expression
+    (15) expression -> . expression TIMES expression
+    (16) expression -> . expression DIVIDE expression
+    (17) expression -> . NUMBER_INT
+    (18) expression -> . NUMBER_FLOAT
+    (19) expression -> . ID
+
+    NUMBER_INT      shift and go to state 21
+    NUMBER_FLOAT    shift and go to state 22
+    ID              shift and go to state 19
+
+    expression                     shift and go to state 23
+
+state 17
+
+    (7) declaration -> type ID SEMICOLON .
+
+    ID              reduce using rule 7 (declaration -> type ID SEMICOLON .)
+    PRINT           reduce using rule 7 (declaration -> type ID SEMICOLON .)
+    INT             reduce using rule 7 (declaration -> type ID SEMICOLON .)
+    FLOAT           reduce using rule 7 (declaration -> type ID SEMICOLON .)
+    CHAR            reduce using rule 7 (declaration -> type ID SEMICOLON .)
+    $end            reduce using rule 7 (declaration -> type ID SEMICOLON .)
+
+
+state 18
+
+    (8) declaration -> type ID ASSIGN . expression SEMICOLON
+    (13) expression -> . expression PLUS expression
+    (14) expression -> . expression MINUS expression
+    (15) expression -> . expression TIMES expression
+    (16) expression -> . expression DIVIDE expression
+    (17) expression -> . NUMBER_INT
+    (18) expression -> . NUMBER_FLOAT
+    (19) expression -> . ID
+
+    NUMBER_INT      shift and go to state 21
+    NUMBER_FLOAT    shift and go to state 22
+    ID              shift and go to state 19
+
+    expression                     shift and go to state 24
+
+state 19
+
+    (19) expression -> ID .
+
+    SEMICOLON       reduce using rule 19 (expression -> ID .)
+    PLUS            reduce using rule 19 (expression -> ID .)
+    MINUS           reduce using rule 19 (expression -> ID .)
+    TIMES           reduce using rule 19 (expression -> ID .)
+    DIVIDE          reduce using rule 19 (expression -> ID .)
+    RPAREN          reduce using rule 19 (expression -> ID .)
+
+
+state 20
+
+    (12) assignment -> ID ASSIGN expression . SEMICOLON
+    (13) expression -> expression . PLUS expression
+    (14) expression -> expression . MINUS expression
+    (15) expression -> expression . TIMES expression
+    (16) expression -> expression . DIVIDE expression
+
+    SEMICOLON       shift and go to state 25
+    PLUS            shift and go to state 26
+    MINUS           shift and go to state 27
+    TIMES           shift and go to state 28
+    DIVIDE          shift and go to state 29
+
+
+state 21
+
+    (17) expression -> NUMBER_INT .
+
+    SEMICOLON       reduce using rule 17 (expression -> NUMBER_INT .)
+    PLUS            reduce using rule 17 (expression -> NUMBER_INT .)
+    MINUS           reduce using rule 17 (expression -> NUMBER_INT .)
+    TIMES           reduce using rule 17 (expression -> NUMBER_INT .)
+    DIVIDE          reduce using rule 17 (expression -> NUMBER_INT .)
+    RPAREN          reduce using rule 17 (expression -> NUMBER_INT .)
+
+
+state 22
+
+    (18) expression -> NUMBER_FLOAT .
+
+    SEMICOLON       reduce using rule 18 (expression -> NUMBER_FLOAT .)
+    PLUS            reduce using rule 18 (expression -> NUMBER_FLOAT .)
+    MINUS           reduce using rule 18 (expression -> NUMBER_FLOAT .)
+    TIMES           reduce using rule 18 (expression -> NUMBER_FLOAT .)
+    DIVIDE          reduce using rule 18 (expression -> NUMBER_FLOAT .)
+    RPAREN          reduce using rule 18 (expression -> NUMBER_FLOAT .)
+
+
+state 23
+
+    (20) print_statement -> PRINT LPAREN expression . RPAREN SEMICOLON
+    (13) expression -> expression . PLUS expression
+    (14) expression -> expression . MINUS expression
+    (15) expression -> expression . TIMES expression
+    (16) expression -> expression . DIVIDE expression
+
+    RPAREN          shift and go to state 30
+    PLUS            shift and go to state 26
+    MINUS           shift and go to state 27
+    TIMES           shift and go to state 28
+    DIVIDE          shift and go to state 29
+
+
+state 24
+
+    (8) declaration -> type ID ASSIGN expression . SEMICOLON
+    (13) expression -> expression . PLUS expression
+    (14) expression -> expression . MINUS expression
+    (15) expression -> expression . TIMES expression
+    (16) expression -> expression . DIVIDE expression
+
+    SEMICOLON       shift and go to state 31
+    PLUS            shift and go to state 26
+    MINUS           shift and go to state 27
+    TIMES           shift and go to state 28
+    DIVIDE          shift and go to state 29
+
+
+state 25
+
+    (12) assignment -> ID ASSIGN expression SEMICOLON .
+
+    ID              reduce using rule 12 (assignment -> ID ASSIGN expression SEMICOLON .)
+    PRINT           reduce using rule 12 (assignment -> ID ASSIGN expression SEMICOLON .)
+    INT             reduce using rule 12 (assignment -> ID ASSIGN expression SEMICOLON .)
+    FLOAT           reduce using rule 12 (assignment -> ID ASSIGN expression SEMICOLON .)
+    CHAR            reduce using rule 12 (assignment -> ID ASSIGN expression SEMICOLON .)
+    $end            reduce using rule 12 (assignment -> ID ASSIGN expression SEMICOLON .)
+
+
+state 26
+
+    (13) expression -> expression PLUS . expression
+    (13) expression -> . expression PLUS expression
+    (14) expression -> . expression MINUS expression
+    (15) expression -> . expression TIMES expression
+    (16) expression -> . expression DIVIDE expression
+    (17) expression -> . NUMBER_INT
+    (18) expression -> . NUMBER_FLOAT
+    (19) expression -> . ID
+
+    NUMBER_INT      shift and go to state 21
+    NUMBER_FLOAT    shift and go to state 22
+    ID              shift and go to state 19
+
+    expression                     shift and go to state 32
+
+state 27
+
+    (14) expression -> expression MINUS . expression
+    (13) expression -> . expression PLUS expression
+    (14) expression -> . expression MINUS expression
+    (15) expression -> . expression TIMES expression
+    (16) expression -> . expression DIVIDE expression
+    (17) expression -> . NUMBER_INT
+    (18) expression -> . NUMBER_FLOAT
+    (19) expression -> . ID
+
+    NUMBER_INT      shift and go to state 21
+    NUMBER_FLOAT    shift and go to state 22
+    ID              shift and go to state 19
+
+    expression                     shift and go to state 33
+
+state 28
+
+    (15) expression -> expression TIMES . expression
+    (13) expression -> . expression PLUS expression
+    (14) expression -> . expression MINUS expression
+    (15) expression -> . expression TIMES expression
+    (16) expression -> . expression DIVIDE expression
+    (17) expression -> . NUMBER_INT
+    (18) expression -> . NUMBER_FLOAT
+    (19) expression -> . ID
+
+    NUMBER_INT      shift and go to state 21
+    NUMBER_FLOAT    shift and go to state 22
+    ID              shift and go to state 19
+
+    expression                     shift and go to state 34
+
+state 29
+
+    (16) expression -> expression DIVIDE . expression
+    (13) expression -> . expression PLUS expression
+    (14) expression -> . expression MINUS expression
+    (15) expression -> . expression TIMES expression
+    (16) expression -> . expression DIVIDE expression
+    (17) expression -> . NUMBER_INT
+    (18) expression -> . NUMBER_FLOAT
+    (19) expression -> . ID
+
+    NUMBER_INT      shift and go to state 21
+    NUMBER_FLOAT    shift and go to state 22
+    ID              shift and go to state 19
+
+    expression                     shift and go to state 35
+
+state 30
+
+    (20) print_statement -> PRINT LPAREN expression RPAREN . SEMICOLON
+
+    SEMICOLON       shift and go to state 36
+
+
+state 31
+
+    (8) declaration -> type ID ASSIGN expression SEMICOLON .
+
+    ID              reduce using rule 8 (declaration -> type ID ASSIGN expression SEMICOLON .)
+    PRINT           reduce using rule 8 (declaration -> type ID ASSIGN expression SEMICOLON .)
+    INT             reduce using rule 8 (declaration -> type ID ASSIGN expression SEMICOLON .)
+    FLOAT           reduce using rule 8 (declaration -> type ID ASSIGN expression SEMICOLON .)
+    CHAR            reduce using rule 8 (declaration -> type ID ASSIGN expression SEMICOLON .)
+    $end            reduce using rule 8 (declaration -> type ID ASSIGN expression SEMICOLON .)
+
+
+state 32
+
+    (13) expression -> expression PLUS expression .
+    (13) expression -> expression . PLUS expression
+    (14) expression -> expression . MINUS expression
+    (15) expression -> expression . TIMES expression
+    (16) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMICOLON       reduce using rule 13 (expression -> expression PLUS expression .)
+    RPAREN          reduce using rule 13 (expression -> expression PLUS expression .)
+    PLUS            shift and go to state 26
+    MINUS           shift and go to state 27
+    TIMES           shift and go to state 28
+    DIVIDE          shift and go to state 29
+
+  ! PLUS            [ reduce using rule 13 (expression -> expression PLUS expression .) ]
+  ! MINUS           [ reduce using rule 13 (expression -> expression PLUS expression .) ]
+  ! TIMES           [ reduce using rule 13 (expression -> expression PLUS expression .) ]
+  ! DIVIDE          [ reduce using rule 13 (expression -> expression PLUS expression .) ]
+
+
+state 33
+
+    (14) expression -> expression MINUS expression .
+    (13) expression -> expression . PLUS expression
+    (14) expression -> expression . MINUS expression
+    (15) expression -> expression . TIMES expression
+    (16) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMICOLON       reduce using rule 14 (expression -> expression MINUS expression .)
+    RPAREN          reduce using rule 14 (expression -> expression MINUS expression .)
+    PLUS            shift and go to state 26
+    MINUS           shift and go to state 27
+    TIMES           shift and go to state 28
+    DIVIDE          shift and go to state 29
+
+  ! PLUS            [ reduce using rule 14 (expression -> expression MINUS expression .) ]
+  ! MINUS           [ reduce using rule 14 (expression -> expression MINUS expression .) ]
+  ! TIMES           [ reduce using rule 14 (expression -> expression MINUS expression .) ]
+  ! DIVIDE          [ reduce using rule 14 (expression -> expression MINUS expression .) ]
+
+
+state 34
+
+    (15) expression -> expression TIMES expression .
+    (13) expression -> expression . PLUS expression
+    (14) expression -> expression . MINUS expression
+    (15) expression -> expression . TIMES expression
+    (16) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMICOLON       reduce using rule 15 (expression -> expression TIMES expression .)
+    RPAREN          reduce using rule 15 (expression -> expression TIMES expression .)
+    PLUS            shift and go to state 26
+    MINUS           shift and go to state 27
+    TIMES           shift and go to state 28
+    DIVIDE          shift and go to state 29
+
+  ! PLUS            [ reduce using rule 15 (expression -> expression TIMES expression .) ]
+  ! MINUS           [ reduce using rule 15 (expression -> expression TIMES expression .) ]
+  ! TIMES           [ reduce using rule 15 (expression -> expression TIMES expression .) ]
+  ! DIVIDE          [ reduce using rule 15 (expression -> expression TIMES expression .) ]
+
+
+state 35
+
+    (16) expression -> expression DIVIDE expression .
+    (13) expression -> expression . PLUS expression
+    (14) expression -> expression . MINUS expression
+    (15) expression -> expression . TIMES expression
+    (16) expression -> expression . DIVIDE expression
+
+  ! shift/reduce conflict for PLUS resolved as shift
+  ! shift/reduce conflict for MINUS resolved as shift
+  ! shift/reduce conflict for TIMES resolved as shift
+  ! shift/reduce conflict for DIVIDE resolved as shift
+    SEMICOLON       reduce using rule 16 (expression -> expression DIVIDE expression .)
+    RPAREN          reduce using rule 16 (expression -> expression DIVIDE expression .)
+    PLUS            shift and go to state 26
+    MINUS           shift and go to state 27
+    TIMES           shift and go to state 28
+    DIVIDE          shift and go to state 29
+
+  ! PLUS            [ reduce using rule 16 (expression -> expression DIVIDE expression .) ]
+  ! MINUS           [ reduce using rule 16 (expression -> expression DIVIDE expression .) ]
+  ! TIMES           [ reduce using rule 16 (expression -> expression DIVIDE expression .) ]
+  ! DIVIDE          [ reduce using rule 16 (expression -> expression DIVIDE expression .) ]
+
+
+state 36
+
+    (20) print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .
+
+    ID              reduce using rule 20 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    PRINT           reduce using rule 20 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    INT             reduce using rule 20 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    FLOAT           reduce using rule 20 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    CHAR            reduce using rule 20 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+    $end            reduce using rule 20 (print_statement -> PRINT LPAREN expression RPAREN SEMICOLON .)
+
+WARNING: 
+WARNING: Conflicts:
+WARNING: 
+WARNING: shift/reduce conflict for PLUS in state 32 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 32 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 32 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 32 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 33 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 33 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 33 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 33 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 34 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 34 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 34 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 34 resolved as shift
+WARNING: shift/reduce conflict for PLUS in state 35 resolved as shift
+WARNING: shift/reduce conflict for MINUS in state 35 resolved as shift
+WARNING: shift/reduce conflict for TIMES in state 35 resolved as shift
+WARNING: shift/reduce conflict for DIVIDE in state 35 resolved as shift
